@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.FriendsController"
+      prefWidth="500" prefHeight="600"
+      style="-fx-font-family: 'Arial';">
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Prietenii Tai (Approved)" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <TableView fx:id="tableFriends" VBox.vgrow="ALWAYS" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="colFriendUser" text="Username" prefWidth="150"/>
+            <TableColumn fx:id="colFriendEmail" text="Email" prefWidth="200"/>
+        </columns>
+    </TableView>
+
+    <Button text="Sterge Prieten" onAction="#handleDeleteFriend" style="-fx-background-color: #F44336; -fx-text-fill: white;"/>
+
+    <Separator/>
+
+    <Label text="Cereri de Prietenie Primite (Pending)" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e67e22;"/>
+
+    <TableView fx:id="tableRequests" VBox.vgrow="ALWAYS" prefHeight="150">
+        <columns>
+            <TableColumn fx:id="colReqUser" text="De la (User)" prefWidth="150"/>
+            <TableColumn fx:id="colReqEmail" text="Email" prefWidth="200"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Accepta" onAction="#handleAcceptRequest" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+        <Button text="Refuza" onAction="#handleRejectRequest" style="-fx-background-color: #FF5722; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Separator/>
+    <Label text="Trimite o cerere noua:" style="-fx-font-weight: bold;"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Cauta user (ID): "/>
+        <Label text="(Foloseste butonul 'Prieteni' din fereastra principala pentru a trimite cereri noi selectand un user)"
+               style="-fx-font-style: italic; -fx-font-size: 10px;"/>
+    </HBox>
+
+</VBox>

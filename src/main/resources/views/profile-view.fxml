@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.ProfileController"
+      prefWidth="600" prefHeight="550"
+      style="-fx-font-family: 'Arial'; -fx-background-color: white;">
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <StackPane>
+            <Circle radius="40" fill="#e0e0e0" stroke="gray"/>
+            <Label fx:id="lblInitials" text="U" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+        </StackPane>
+
+        <VBox spacing="5">
+            <Label fx:id="lblUsername" text="username" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblEmail" text="email@example.com" style="-fx-text-fill: gray;"/>
+
+            <HBox spacing="15">
+                <Label fx:id="lblFriendsCount" text="0 prieteni" style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblPostsCount" text="0 postari" style="-fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <VBox spacing="5" alignment="CENTER_RIGHT">
+            <Button fx:id="btnAction" text="Urmărește" onAction="#handleAction" prefWidth="120"
+                    style="-fx-background-color: #0095f6; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="Mesaj" onAction="#handleMessage" prefWidth="120"
+                    style="-fx-background-color: #efefef; -fx-text-fill: black;"/>
+        </VBox>
+    </HBox>
+
+    <Separator/>
+
+    <SplitPane dividerPositions="0.4" VBox.vgrow="ALWAYS" orientation="HORIZONTAL">
+        <VBox spacing="5">
+            <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+            <Label text="Prieteni" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="listFriends" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+            <Label text="Activitate Recentă (Postări)" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="listPosts" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </SplitPane>
+
+</VBox>

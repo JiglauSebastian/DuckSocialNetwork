@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.ChatController"
+      prefWidth="500" prefHeight="600"
+      style="-fx-font-family: 'Arial';">
+
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <Label fx:id="lblChatPartner" text="Conversatie cu..."
+           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+
+    <ListView fx:id="listMessages" VBox.vgrow="ALWAYS" style="-fx-background-color: #f5f5f5;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" fx:id="boxReply" visible="false" managed="false"
+          style="-fx-background-color: #e0e0e0; -fx-padding: 5; -fx-background-radius: 5;">
+        <Label text="Raspunzi la:" style="-fx-font-style: italic;"/>
+        <Label fx:id="lblReplyText" text="..." maxWidth="300"/>
+        <Button text="X" onAction="#cancelReply" style="-fx-background-color: transparent; -fx-text-fill: red;"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <TextArea fx:id="txtMessage" promptText="Scrie un mesaj..." prefHeight="50" wrapText="true" HBox.hgrow="ALWAYS"/>
+        <VBox spacing="5">
+            <Button text="Trimite" onAction="#handleSend" defaultButton="true"
+                    prefHeight="40" prefWidth="80"
+                    style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+            <Button text="Reply Select" onAction="#handlePrepareReply"
+                    prefWidth="80" style="-fx-font-size: 10px;"/>
+        </VBox>
+    </HBox>
+</VBox>
